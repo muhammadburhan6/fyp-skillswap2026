@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skill/Swap — Figma Template</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #050506;
+      --bg-elevated: #0a0a0c;
+      --surface: rgba(255, 255, 255, 0.05);
+      --foreground: #ededef;
+      --muted: #8a8f98;
+      --accent: #5e6ad2;
+      --accent-bright: #6872d9;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(94, 106, 210, 0.3);
+      --input-bg: #0f0f12;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Inter, system-ui, sans-serif; background: #08080a; color: var(--foreground); }
+
+    /* doc nav */
+    .doc-nav { position: fixed; left: 0; top: 0; bottom: 0; width: 220px; background: #0a0a0c; border-right: 1px solid var(--border); padding: 16px; overflow-y: auto; z-index: 99; }
+    .doc-nav h1 { font-size: 13px; margin-bottom: 12px; }
+    .doc-nav a { display: block; font-size: 11px; color: var(--muted); text-decoration: none; padding: 5px 8px; border-radius: 6px; margin-bottom: 2px; }
+    .doc-nav a:hover { background: var(--surface); color: var(--foreground); }
+    .doc-main { margin-left: 220px; padding: 24px; }
+
+    .frame-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+    .frame { position: relative; width: 1440px; height: 900px; background: radial-gradient(1100px 520px at 72% -12%, rgba(94, 106, 210, 0.12), transparent 60%), var(--bg-base); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 56px; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55); }
+
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; }
+    .logo-mark { width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, #6872d9, #5e6ad2); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #fff; box-shadow: 0 4px 12px rgba(94, 106, 210, 0.4); }
+    .btn-primary { background: var(--accent); color: #fff; border: none; border-radius: 8px; padding: 10px 18px; font-size: 13px; font-weight: 500; cursor: pointer; box-shadow: 0 0 0 1px rgba(94, 106, 210, 0.5), 0 4px 12px rgba(94, 106, 210, 0.3), inset 0 1px 0 0 rgba(255, 255, 255, 0.2); }
+    .btn-outline { background: var(--surface); color: var(--foreground); border: 1px solid var(--border); border-radius: 8px; padding: 10px 18px; font-size: 13px; cursor: pointer; box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08); }
+    .btn-ghost { background: transparent; color: var(--muted); border: none; font-size: 13px; padding: 8px 12px; }
+    .card { background: linear-gradient(to bottom, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)); border: 1px solid var(--border); border-radius: 12px; padding: 20px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05), 0 2px 20px rgba(0, 0, 0, 0.4); }
+    .badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+    .badge-accent { border-color: var(--border-accent); color: #c7cbf5; background: rgba(94, 106, 210, 0.15); }
+    .input { width: 100%; background: var(--input-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; color: var(--foreground); font-size: 14px; }
+    .muted { color: var(--muted); }
+    .accent { color: var(--accent); }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .avatar { width: 36px; height: 36px; border-radius: 10px; background: rgba(94, 106, 210, 0.18); border: 1px solid var(--border-accent); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: #a5acf0; flex-shrink: 0; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+    /* app shell */
+    .app { display: flex; width: 1440px; height: 900px; }
+    .app-side { width: 260px; flex-shrink: 0; background: rgba(10, 10, 12, 0.55); border-right: 1px solid var(--border); padding: 24px 16px; display: flex; flex-direction: column; }
+    .app-side nav { flex: 1; display: flex; flex-direction: column; gap: 4px; margin-top: 28px; }
+    .nav-item { display: block; padding: 10px 14px; border-radius: 8px; font-size: 13px; font-weight: 500; color: var(--muted); border: 1px solid transparent; }
+    .nav-item.on { color: #c7cbf5; background: rgba(94, 106, 210, 0.15); border-color: var(--border-accent); box-shadow: 0 0 20px rgba(94, 106, 210, 0.12); }
+    .app-content { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .app-top { display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 14px 28px; border-bottom: 1px solid var(--border); }
+    .sp-pill { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border-accent); background: rgba(94, 106, 210, 0.15); font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #c7cbf5; font-weight: 600; box-shadow: 0 0 20px rgba(94, 106, 210, 0.1); }
+    .bell-btn { width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); display: flex; align-items: center; justify-content: center; }
+    .profile-chip { display: flex; align-items: center; gap: 10px; padding: 4px 12px 4px 4px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); }
+    .profile-chip span { font-size: 13px; }
+    .page-title-block { padding: 24px 28px 16px; border-bottom: 1px solid var(--border); }
+    .page-title-block h2 { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; background: linear-gradient(to bottom, #ffffff, rgba(255, 255, 255, 0.72)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .page-title-block p { font-size: 14px; color: var(--muted); margin-top: 4px; }
+    .page-content { padding: 24px 28px; flex: 1; }
+
+    .chat-wrap { display: flex; height: 680px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .chat-side { width: 280px; border-right: 1px solid var(--border); background: var(--bg-elevated); padding: 16px; }
+    .chat-row { display: flex; gap: 10px; padding: 10px; border-radius: 8px; margin-bottom: 4px; }
+    .chat-row.on { background: rgba(94, 106, 210, 0.15); }
+    .chat-main { flex: 1; display: flex; flex-direction: column; }
+    .chat-head { padding: 14px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+    .chat-msgs { flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+    .msg { max-width: 55%; padding: 10px 14px; border-radius: 12px; font-size: 13px; line-height: 1.4; }
+    .msg.them { background: var(--surface); border: 1px solid var(--border); align-self: flex-start; }
+    .msg.me { background: var(--accent); align-self: flex-end; color: #fff; box-shadow: 0 4px 12px rgba(94, 106, 210, 0.3); }
+    .chat-foot { padding: 14px 16px; border-top: 1px solid var(--border); display: flex; gap: 10px; }
+
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; font-size: 12px; }
+    .cal-day { padding: 8px; border-radius: 6px; color: var(--muted); }
+    .cal-day.on { background: rgba(94, 106, 210, 0.15); color: #a5acf0; font-weight: 600; border: 1px solid var(--border-accent); }
+    .star { color: var(--accent); }
+    .bar { height: 6px; background: rgba(255, 255, 255, 0.08); border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 99px; }
+  </style>
+</head>
+<body>
+
+<nav class="doc-nav">
+  <h1>Skill/Swap Figma Kit</h1>
+  <a href="#f00">00 Design System</a>
+  <a href="#f01">01 Landing</a>
+  <a href="#f02">02 Explore</a>
+  <a href="#f03">03 Login</a>
+  <a href="#f04">04 Signup</a>
+  <a href="#f05">05 Reset Password</a>
+  <a href="#f06">06 Onboarding</a>
+  <a href="#f07">07 Dashboard</a>
+  <a href="#f08">08 Discover</a>
+  <a href="#f09">09 Messenger</a>
+  <a href="#f10">10 Sessions</a>
+  <a href="#f11">11 Wallet</a>
+  <a href="#f12">12 Profile</a>
+  <a href="#f13">13 Progress</a>
+  <a href="#f14">14 Materials</a>
+  <a href="#f15">15 Settings</a>
+  <a href="#f16">16 Admin</a>
+</nav>
+
+<main class="doc-main">
+
+<!-- 00 DESIGN SYSTEM -->
+<div id="f00">
+  <p class="frame-label">00 — Design System</p>
+  <div class="frame" style="padding:40px;">
+    <div class="logo" style="margin-bottom:24px;"><div class="logo-mark">S</div> Skill/Swap Design Kit</div>
+    <h2 style="font-size:32px;font-weight:600;margin-bottom:8px;">Complete Web Template</h2>
+    <p class="muted" style="margin-bottom:32px;">17 frames · 1440×900 · Dark theme · Left nav + top-right profile bar</p>
+    <div class="grid-2">
+      <div>
+        <p class="mono muted" style="font-size:10px;margin-bottom:12px;">COLORS</p>
+        <p style="font-size:13px;margin-bottom:6px;"><span style="display:inline-block;width:20px;height:20px;background:#050506;border:1px solid #333;vertical-align:middle;margin-right:8px;border-radius:4px;"></span>#050506 background</p>
+        <p style="font-size:13px;margin-bottom:6px;"><span style="display:inline-block;width:20px;height:20px;background:#5e6ad2;vertical-align:middle;margin-right:8px;border-radius:4px;"></span>#5e6ad2 accent</p>
+        <p style="font-size:13px;margin-bottom:6px;"><span style="display:inline-block;width:20px;height:20px;background:#ededef;vertical-align:middle;margin-right:8px;border-radius:4px;"></span>#ededef foreground</p>
+      </div>
+      <div>
+        <p class="mono muted" style="font-size:10px;margin-bottom:12px;">COMPONENTS</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+          <button class="btn-primary">Primary</button>
+          <button class="btn-outline">Outline</button>
+          <span class="badge">Badge</span>
+          <span class="badge badge-accent">Accent</span>
+        </div>
+        <input class="input" placeholder="Input field" style="max-width:280px;" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 01 LANDING -->
+<div id="f01">
+  <p class="frame-label">01 — Landing · /</p>
+  <div class="frame">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:20px 48px;border-bottom:1px solid var(--border);">
+      <div class="logo"><div class="logo-mark">S</div> Skill/Swap</div>
+      <div style="display:flex;gap:12px;"><button class="btn-ghost">Log in</button><button class="btn-primary">Get Started</button></div>
+    </div>
+    <div style="padding:64px 48px;">
+      <p class="mono muted" style="font-size:11px;letter-spacing:0.12em;">PEER-TO-PEER SKILL EXCHANGE</p>
+      <h1 style="font-size:64px;font-weight:600;margin-top:16px;line-height:1;">Skill/Swap</h1>
+      <p style="font-size:20px;color:var(--muted);margin-top:16px;max-width:520px;">Learn anything. Teach what you love. <span class="accent">No money needed.</span></p>
+      <div style="display:flex;gap:14px;margin-top:32px;"><button class="btn-primary">Get Started →</button><button class="btn-outline">Explore Features</button></div>
+    </div>
+    <div style="padding:0 48px 48px;">
+      <h2 style="font-size:24px;font-weight:600;margin-bottom:20px;">How it works</h2>
+      <div class="grid-3">
+        <div class="card"><p class="mono accent" style="font-size:11px;">01</p><h3 style="margin-top:10px;font-size:16px;">List skills</h3><p class="muted" style="font-size:13px;margin-top:6px;">Share what you teach and want to learn.</p></div>
+        <div class="card"><p class="mono accent" style="font-size:11px;">02</p><h3 style="margin-top:10px;font-size:16px;">Get matched</h3><p class="muted" style="font-size:13px;margin-top:6px;">AI finds complementary partners.</p></div>
+        <div class="card"><p class="mono accent" style="font-size:11px;">03</p><h3 style="margin-top:10px;font-size:16px;">Learn & teach</h3><p class="muted" style="font-size:13px;margin-top:6px;">Schedule sessions and grow.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 02 EXPLORE -->
+<div id="f02">
+  <p class="frame-label">02 — Explore Features · /explore</p>
+  <div class="frame" style="padding:48px;">
+    <div class="logo" style="margin-bottom:32px;"><div class="logo-mark">S</div> Skill/Swap</div>
+    <h2 style="font-size:32px;font-weight:600;">Platform Features</h2>
+    <p class="muted" style="margin-top:8px;margin-bottom:28px;">Everything for peer-to-peer skill exchange.</p>
+    <div class="grid-3">
+      <div class="card"><h3 style="font-size:15px;">AI Matching</h3><p class="muted" style="font-size:13px;margin-top:6px;">Smart partner recommendations</p></div>
+      <div class="card"><h3 style="font-size:15px;">Skill Points</h3><p class="muted" style="font-size:13px;margin-top:6px;">Earn by teaching, spend to learn</p></div>
+      <div class="card"><h3 style="font-size:15px;">Live Sessions</h3><p class="muted" style="font-size:13px;margin-top:6px;">Zoom/Meet + calendar</p></div>
+      <div class="card"><h3 style="font-size:15px;">LMS Materials</h3><p class="muted" style="font-size:13px;margin-top:6px;">Share lessons & resources</p></div>
+      <div class="card"><h3 style="font-size:15px;">Ratings</h3><p class="muted" style="font-size:13px;margin-top:6px;">Mutual satisfaction feedback</p></div>
+      <div class="card"><h3 style="font-size:15px;">Paid Sessions</h3><p class="muted" style="font-size:13px;margin-top:6px;">Stripe checkout for pros</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- 03 LOGIN -->
+<div id="f03">
+  <p class="frame-label">03 — Auth Login · /auth</p>
+  <div class="frame" style="display:flex;align-items:center;justify-content:center;">
+    <div style="width:400px;">
+      <div class="logo" style="justify-content:center;margin-bottom:28px;"><div class="logo-mark">S</div> Skill/Swap</div>
+      <div class="card" style="padding:32px;">
+        <h2 style="font-size:26px;font-weight:600;">Welcome back</h2>
+        <p class="muted" style="font-size:14px;margin-top:6px;">Log in to your account</p>
+        <input class="input" style="margin-top:20px;" placeholder="Email" />
+        <input class="input" style="margin-top:12px;" type="password" placeholder="Password" />
+        <p class="accent" style="font-size:12px;margin-top:10px;text-align:right;">Forgot password?</p>
+        <button class="btn-primary" style="width:100%;margin-top:16px;">Log in</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 04 SIGNUP -->
+<div id="f04">
+  <p class="frame-label">04 — Auth Signup · /auth?mode=signup</p>
+  <div class="frame" style="display:flex;align-items:center;justify-content:center;">
+    <div style="width:400px;">
+      <div class="logo" style="justify-content:center;margin-bottom:28px;"><div class="logo-mark">S</div> Skill/Swap</div>
+      <div class="card" style="padding:32px;">
+        <h2 style="font-size:26px;font-weight:600;">Create account</h2>
+        <p class="muted" style="font-size:14px;margin-top:6px;">Join the skill exchange community</p>
+        <input class="input" style="margin-top:20px;" placeholder="Full name" />
+        <input class="input" style="margin-top:12px;" placeholder="Email" />
+        <input class="input" style="margin-top:12px;" type="password" placeholder="Password" />
+        <button class="btn-primary" style="width:100%;margin-top:16px;">Create account</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 05 RESET -->
+<div id="f05">
+  <p class="frame-label">05 — Reset Password · /reset-password</p>
+  <div class="frame" style="display:flex;align-items:center;justify-content:center;">
+    <div style="width:400px;">
+      <div class="logo" style="justify-content:center;margin-bottom:28px;"><div class="logo-mark">S</div> Skill/Swap</div>
+      <div class="card" style="padding:32px;">
+        <h2 style="font-size:26px;font-weight:600;">Reset password</h2>
+        <p class="muted" style="font-size:14px;margin-top:6px;">Enter your new password</p>
+        <input class="input" style="margin-top:20px;" type="password" placeholder="New password" />
+        <input class="input" style="margin-top:12px;" type="password" placeholder="Confirm password" />
+        <button class="btn-primary" style="width:100%;margin-top:16px;">Update password</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 06 ONBOARDING -->
+<div id="f06">
+  <p class="frame-label">06 — Onboarding · /onboarding</p>
+  <div class="frame" style="display:flex;align-items:center;justify-content:center;">
+    <div style="width:460px;">
+      <div class="logo" style="justify-content:center;margin-bottom:28px;"><div class="logo-mark">S</div> Skill/Swap</div>
+      <div class="card" style="padding:32px;">
+        <h2 style="font-size:26px;font-weight:600;">Set up your profile</h2>
+        <p class="muted" style="font-size:14px;margin-top:6px;">Tell us about your skills to get matched.</p>
+        <input class="input" style="margin-top:18px;" value="Asma Khan" />
+        <textarea class="input" style="margin-top:12px;min-height:60px;resize:none;">React developer passionate about teaching.</textarea>
+        <input class="input" style="margin-top:12px;" value="React, JavaScript" />
+        <input class="input" style="margin-top:12px;" value="UI Design, Python" />
+        <button class="btn-primary" style="width:100%;margin-top:16px;">Continue to Dashboard →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APP PAGES 07-16 share shell: left nav + top-right SP/bell/profile -->
+
+<!-- 07 DASHBOARD -->
+<div id="f07">
+  <p class="frame-label">07 — Dashboard · /dashboard</p>
+  <div class="frame app">
+    <aside class="app-side">
+      <div class="logo"><div class="logo-mark">S</div> Skill/Swap</div>
+      <nav>
+        <span class="nav-item on">Dashboard</span>
+        <span class="nav-item">Matches</span>
+        <span class="nav-item">Chat</span>
+        <span class="nav-item">Sessions</span>
+        <span class="nav-item">Materials</span>
+        <span class="nav-item">Progress</span>
+        <span class="nav-item">Wallet</span>
+      </nav>
+    </aside>
+    <div class="app-content">
+      <header class="app-top">
+        <span class="sp-pill">340 SP</span>
+        <div class="bell-btn"><svg width="18" height="18" fill="none" stroke="#ededef" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg></div>
+        <div class="profile-chip"><div class="avatar">AK</div><span>Asma Khan</span></div>
+      </header>
+      <div class="page-title-block"><h2>Dashboard</h2><p>Your activity, matches, and schedule</p></div>
+      <div class="page-content">
+        <div style="display:grid;grid-template-columns:1fr 300px;gap:16px;">
+          <div>
+            <div class="card" style="margin-bottom:16px;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border);"><h3 style="font-size:16px;font-weight:600;">Activity</h3><span class="badge">Sessions</span></div>
+              <div style="padding:12px;border:1px solid var(--border);border-radius:10px;background:#0a0a0c;">
+                <div style="display:flex;justify-content:space-between;font-size:13px;"><span>React.js · Jul 20, 2:00 PM</span><span class="badge badge-accent">completed</span></div>
+                <div style="margin-top:10px;padding:10px;border:1px solid #4a5499;border-radius:8px;background:#1a1d3a;">
+                  <p class="mono muted" style="font-size:10px;">USER SATISFACTION</p>
+                  <p style="font-size:13px;margin-top:4px;">How satisfied with Burhan?</p>
+                  <p class="star" style="font-size:18px;margin-top:6px;">★★★★★ <span class="muted" style="font-size:12px;">5/5</span></p>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <h3 style="font-size:16px;font-weight:600;margin-bottom:14px;">Matches</h3>
+              <div class="grid-3">
+                <div class="card" style="text-align:center;padding:14px;"><div class="avatar" style="margin:0 auto;">BK</div><p style="font-size:13px;margin-top:8px;">Burhan</p><span class="badge badge-accent" style="margin-top:8px;">92%</span></div>
+                <div class="card" style="text-align:center;padding:14px;"><div class="avatar" style="margin:0 auto;">SM</div><p style="font-size:13px;margin-top:8px;">Sara</p><span class="badge badge-accent" style="margin-top:8px;">87%</span></div>
+                <div class="card" style="text-align:center;padding:14px;"><div class="avatar" style="margin:0 auto;">JL</div><p style="font-size:13px;margin-top:8px;">James</p><span class="badge badge-accent" style="margin-top:8px;">84%</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:15px;font-weight:600;margin-bottom:12px;">July 2026</h3>
+            <div class="cal-grid" style="margin-bottom:6px;"><span class="muted">S</span><span class="muted">M</span><span class="muted">T</span><span class="muted">W</span><span class="muted">T</span><span class="muted">F</span><span class="muted">S</span></div>
+            <div class="cal-grid"><span></span><span></span><span class="cal-day">1</span><span class="cal-day">2</span><span class="cal-day">3</span><span class="cal-day">4</span><span class="cal-day">5</span><span class="cal-day">6</span><span class="cal-day">7</span><span class="cal-day">8</span><span class="cal-day">9</span><span class="cal-day">10</span><span class="cal-day">11</span><span class="cal-day">12</span><span class="cal-day">13</span><span class="cal-day">14</span><span class="cal-day">15</span><span class="cal-day">16</span><span class="cal-day">17</span><span class="cal-day">18</span><span class="cal-day">19</span><span class="cal-day on">20</span><span class="cal-day">21</span><span class="cal-day">22</span><span class="cal-day">23</span><span class="cal-day">24</span><span class="cal-day">25</span><span class="cal-day">26</span><span class="cal-day">27</span><span class="cal-day">28</span><span class="cal-day">29</span><span class="cal-day">30</span><span class="cal-day">31</span></div>
+            <p style="font-size:12px;margin-top:12px;text-align:center;" class="muted">1 session on this day</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 08 DISCOVER -->
+<div id="f08">
+  <p class="frame-label">08 — Discover / Matches · /discover</p>
+  <div class="frame app">
+    <aside class="app-side">
+      <div class="logo"><div class="logo-mark">S</div> Skill/Swap</div>
+      <nav>
+        <span class="nav-item">Dashboard</span>
+        <span class="nav-item on">Matches</span>
+        <span class="nav-item">Chat</span>
+        <span class="nav-item">Sessions</span>
+        <span class="nav-item">Materials</span>
+        <span class="nav-item">Progress</span>
+        <span class="nav-item">Wallet</span>
+      </nav>
+    </aside>
+    <div class="app-content">
+      <header class="app-top">
+        <span class="sp-pill">340 SP</span>
+        <div class="bell-btn"><svg width="18" height="18" fill="none" stroke="#ededef" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg></div>
+        <div class="profile-chip"><div class="avatar">AK</div><span>Asma Khan</span></div>
+      </header>
+      <div class="page-title-block"><h2>Discover</h2><p>AI-scored partners based on complementary skills</p></div>
+      <div class="page-content">
+        <div class="card" style="margin-bottom:16px;">
+          <h3 style="font-size:16px;font-weight:600;margin-bottom:14px;">Incoming swap requests <span class="badge badge-accent">2</span></h3>
+          <div style="display:flex;align-items:center;gap:14px;padding-top:12px;border-top:1px solid var(--border);">
+            <div class="avatar">BK</div>
+            <div style="flex:1;"><p style="font-size:14px;font-weight:500;">Burhan Shariq</p><p class="muted" style="font-size:12px;">Teaches: React, Python</p></div>
+            <span class="badge badge-accent">92%</span>
+            <button class="btn-primary" style="padding:8px 14px;font-size:12px;">Accept</button>
+            <button class="btn-outline" style="padding:8px 14px;font-size:12px;">Decline</button>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card"><div class="avatar" style="margin-bottom:10px;">SM</div><p style="font-weight:600;font-size:14px;">Sara Malik</p><p class="muted" style="font-size:12px;margin-top:4px;">UI Design · ★ 4.8</p><span class="badge badge-accent" style="margin-top:10px;">87% match</span><button class="btn-outline" style="width:100%;margin-top:10px;font-size:12px;padding:8px;">Request swap</button></div>
+          <div class="card"><div class="avatar" style="margin-bottom:10px;">JL</div><p style="font-weight:600;font-size:14px;">James Lee</p><p class="muted" style="font-size:12px;margin-top:4px;">Guitar · ★ 4.5</p><span class="badge badge-accent" style="margin-top:10px;">84% match</span><button class="btn-outline" style="width:100%;margin-top:10px;font-size:12px;padding:8px;">Request swap</button></div>
+          <div class="card"><div class="avatar" style="margin-bottom:10px;">MR</div><p style="font-weight:600;font-size:14px;">Maria Rossi</p><p class="muted" style="font-size:12px;margin-top:4px;">Spanish · $25/hr</p><span class="badge badge-accent" style="margin-top:10px;">Paid</span><button class="btn-primary" style="width:100%;margin-top:10px;font-size:12px;padding:8px;">Book paid</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 09 MESSENGER -->
+<div id="f09">
+  <p class="frame-label">09 — Messenger · /messenger</p>
+  <div class="frame app">
+    <aside class="app-side">
+      <div class="logo"><div class="logo-mark">S</div> Skill/Swap</div>
+      <nav>
+        <span class="nav-item">Dashboard</span>
+        <span class="nav-item">Matches</span>
+        <span class="nav-item on">Chat</span>
+        <span class="nav-item">Sessions</span>
+        <span class="nav-item">Materials</span>
+        <span class="nav-item">Progress</span>
+        <span class="nav-item">Wallet</span>
+      </nav>
+    </aside>
+    <div class="app-content">
+      <header class="app-top">
+        <span class="sp-pill">340 SP</span>
+        <div class="bell-btn"><svg width="18" height="18" fill="none" stroke="#ededef" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg></div>
+        <div class="profile-chip"><div class="avatar">AK</div><span>Asma Khan</span></div>
+      </header>
+      <div class="page-title-block"><h2>Chat</h2><p>Message your skill swap partners</p></div>
+      <div class="page-content">
+        <div class="chat-wrap">
+          <div class="chat-side">
+            <input class="input" style="margin-bottom:12px;font-size:12px;padding:8px 10px;" placeholder="Search chats" />
+            <div class="chat-row on"><div class="avatar" style="width:32px;height:32px;font-size:10px;">BK</div><div><p style="font-size:13px;font-weight:500;">Burhan</p><p class="muted" style="font-size:11px;">See you at 2pm!</p></div></div>
+            <div class="chat-row"><div class="avatar" style="width:32px;height:32px;font-size:10px;">SM</div><div><p style="font-size:13px;">Sara</p><p class="muted" style="font-size:11px;">Thanks for the session</p></div></div>
+          </div>
+          <div class="chat-main">
+            <div class="chat-head"><div class="avatar" style="width:32px;height:32px;font-size:10px;">BK</div><p style="font-weight:500;">Burhan Shariq</p></div>
+            <div class="chat-msgs">
+              <div class="msg them">Hey! Ready for our React session today?</div>
+              <div class="msg me">Yes! I'll share the meeting link shortly.</div>
+              <div class="msg them">Perfect, see you at 2pm!</div>
+            </div>
+            <div class="chat-foot"><input class="input" placeholder="Type a message…" style="flex:1;" /><button class="btn-primary" style="padding:10px 16px;">Send</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 10 SESSIONS -->
+<div id="f10">
+  <p class="frame-label">10 — Calendar / Sessions · /calendar</p>
+  <div class="frame app">
+    <aside class="app-side">
+      <div class="logo"><div class="logo-mark">S</div> Skill/Swap</div>
+      <nav>
+        <span class="nav-item">Dashboard</span>
+        <span class="nav-item">Matches</span>
+        <span class="nav-item">Chat</span>
+        <span class="nav-item on">Sessions</span>
+        <span class="nav-item">Materials</span>
+        <span class="nav-item">Progress</span>
+        <span class="nav-item">Wallet</span>
+      </nav>
+    </aside>
+    <div class="app-content">
+      <header class="app-top">
+        <span class="sp-pill">340 SP</span>
+        <div class="bell-btn"><svg width="18" height="18" fill="none" stroke="#ededef" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg></div>
+        <div class="profile-chip"><div class="avatar">AK</div><span>Asma Khan</span></div>
+      </header>
+      <div class="page-title-block"><h2>Sessions</h2><p>Manage your upcoming paid and skill-swap sessions</p></div>
+      <div class="page-content">
+        <div class="card" style="margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div><p style="font-weight:600;">Teaching React.js to Burhan</p><p class="muted" style="font-size:13px;margin-top:4px;">Jul 20, 2026 · 2:00 PM</p></div>
+            <span class="badge badge-accent">completed</span>
+          </div>
+          <button class="btn-primary" style="margin-top:12px;padding:8px 14px;font-size:12px;">Join session</button>
+          <div style="margin-top:12px;padding:14px;border:1px solid var(--border);border-radius:10px;background:#0a0a0c;">
+            <p class="mono muted" style="font-size:10px;">USER SATISFACTION</p>
+            <p style="font-size:13px;margin-top:6px;">How satisfied were you with Burhan?</p>
+            <p class="star" style="font-size:20px;margin-top:8px;">★★★★★</p>
+            <textarea class="input" style="margin-top:10px;min-height:50px;font-size:12px;" placeholder="Feedback…"></textarea>
+            <button class="btn-primary" style="margin-top:10px;padding:8px 14px;font-size:12px;">Submit satisfaction rating</button>
+          </div>
+        </div>
+        <div class="card">
+          <p style="font-weight:600;">Learning UI Design from Sara</p>
+          <p class="muted" style="font-size:13px;margin-top:4px;">Jul 25, 2026 · 4:00 PM</p>
+          <span class="badge" style="margin-top:8px;">scheduled</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 11 WALLET -->
+<div id="f11">
+  <p class="frame-label">11 — Wallet · /wallet</p>
+  <div class="frame app">
+    <aside class="app-side">
+      <div class="logo"><div class="logo-mark">S</div> Skill/Swap</div>
+      <nav>
+        <span class="nav-item">Dashboard</span>
+        <span class="nav-item">Matches</span>
+        <span class="nav-item">Chat</span>
+        <span class="nav-item">Sessions</span>
+        <span class="nav-item">Materials</span>
+        <span class="nav-item">Progress</span>
+        <span class="nav-item on">Wallet</span>
+      </nav>
+    </aside>
+    <div class="app-content">
+      <header class="app-top">
+        <span class="sp-pill">340 SP</span>
+        <div class="bell-btn"><svg width="18" height="18" fill="none" stroke="#ededef" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg></div>
+        <div class="profile-chip"><div class="avatar">AK</div><span>Asma Khan</span></div>
+      </header>
+      <div class="page-title-block"><h2>Skill Points</h2><p>Earn by teaching · Spend to learn</p></div>
+      <div class="page-content">
+        <div class="grid-2">
+          <div class="card" style="padding:28px;">
+            <p class="mono muted" style="font-size:10px;">BALANCE</p>
+            <p style="font-size:52px;font-weight:700;margin-top:8px;">340 SP</p>
+            <p class="muted" style="font-size:13px;margin-top:8px;">Your skill point wallet · <span class="badge">5-day streak</span></p>
+          </div>
+          <div class="card">
+            <h3 style="font-size:16px;font-weight:600;">How points work</h3>
+            <ul style="margin-top:14px;font-size:13px;color:var(--muted);line-height:2;list-style:none;">
+              <li><span class="accent">+15</span> pts completing a session</li>
+              <li><span style="color:var(--foreground);">−10</span> pts booking a session</li>
+              <li><span class="accent">+5</span> pts for 5-star reviews</li>
+              <li><span class="accent">+200</span> pts signup bonus</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card" style="margin-top:16px;">
+          <h3 style="font-size:16px;font-weight:600;margin-bottom:12px;">Recent transactions</h3>
+          <div style="display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--border);font-size:13px;"><span>Session completed</span><span class="accent">+15 SP</span></div>
+          <div style="display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--border);font-size:13px;"><span>Session booked</span><span>−10 SP</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 12 PROFILE -->
+<div id="f12">
+  <p class="frame-label">12 — Profile · /profile</p>
+  <div class="frame app">
+    <aside class="app-side">
+      <div class="logo"><div class="logo-mark">S</div> Skill/Swap</div>
+      <nav>
+        <span class="nav-item">Dashboard</span>
+        <span class="nav-item">Matches</span>
+        <span class="nav-item">Chat</span>
+        <span class="nav-item">Sessions</span>
+        <span class="nav-item">Materials</span>
+        <span class="nav-item">Progress</span>
+        <span class="nav-item">Wallet</span>
+      </nav>
+    </aside>
+    <div class="app-content">
+      <header class="app-top">
+        <span class="sp-pill">340 SP</span>
+        <div class="bell-btn"><svg width="18" height="18" fill="none" stroke="#ededef" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg></div>
+        <div class="profile-chip"><div class="avatar">AK</div><span>Asma Khan</span></div>
+      </header>
+      <div class="page-title-block"><h2>Profile</h2><p>Manage your public profile and availability</p></div>
+      <div class="page-content">
+        <div class="card" style="display:flex;gap:20px;align-items:center;margin-bottom:16px;">
+          <div class="avatar" style="width:64px;height:64px;font-size:20px;border-radius:14px;">AK</div>
+          <div><h3 style="font-size:20px;font-weight:600;">Asma Khan</h3><p class="muted" style="font-size:14px;margin-top:4px;">React developer · Level 4 · 340 SP</p></div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;margin-bottom:14px;">
+            <div><h3 style="font-size:16px;font-weight:600;">Ratings & satisfaction</h3><p class="muted" style="font-size:13px;margin-top:4px;">Feedback from session partners</p></div>
+            <div style="text-align:right;"><p class="accent" style="font-size:26px;font-weight:700;">★ 4.8</p><p class="mono muted" style="font-size:10px;">12 REVIEWS</p></div>
+          </div>
+          <div style="padding:12px;border:1px solid #4a5499;border-radius:8px;background:#1a1d3a;margin-bottom:12px;">
+            <p class="mono muted" style="font-size:10px;">USER SATISFACTION</p>
+            <p style="font-size:13px;margin-top:4px;">Average: <span class="accent">Very satisfied</span> · 12 ratings</p>
+          </div>
+          <div style="padding-top:12px;border-top:1px solid var(--border);">
+            <div style="display:flex;justify-content:space-between;font-size:13px;"><span>Burhan · React</span><span class="star">★★★★★</span></div>
+            <p class="muted" style="font-size:12px;margin-top:4px;">Great teacher, very patient!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 13 PROGRESS -->
+<div id="f13">
+  <p class="frame-label">13 — Progress · /progress</p>
+  <div class="frame app">
+    <aside class="app-side">
+      <div class="logo"><div class="logo-mark">S</div> Skill/Swap</div>
+      <nav>
+        <span class="nav-item">Dashboard</span>
+        <span class="nav-item">Matches</span>
+        <span class="nav-item">Chat</span>
+        <span class="nav-item">Sessions</span>
+        <span class="nav-item">Materials</span>
+        <span class="nav-item on">Progress</span>
+        <span class="nav-item">Wallet</span>
+      </nav>
+    </aside>
+    <div class="app-content">
+      <header class="app-top">
+        <span class="sp-pill">340 SP</span>
+        <div class="bell-btn"><svg width="18" height="18" fill="none" stroke="#ededef" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg></div>
+        <div class="profile-chip"><div class="avatar">AK</div><span>Asma Khan</span></div>
+      </header>
+      <div class="page-title-block"><h2>Progress</h2><p>Track your XP, level, and badges</p></div>
+      <div class="page-content">
+        <div class="grid-3" style="margin-bottom:16px;">
+          <div class="card"><p class="mono muted" style="font-size:10px;">LEVEL</p><p style="font-size:32px;font-weight:700;margin-top:8px;">4</p></div>
+          <div class="card"><p class="mono muted" style="font-size:10px;">XP</p><p style="font-size:32px;font-weight:700;margin-top:8px;">1,240</p></div>
+          <div class="card"><p class="mono muted" style="font-size:10px;">SESSIONS</p><p style="font-size:32px;font-weight:700;margin-top:8px;">18</p></div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:16px;font-weight:600;margin-bottom:12px;">Badges earned</h3>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <span class="badge badge-accent">First Session</span>
+            <span class="badge badge-accent">5-Star Teacher</span>
+            <span class="badge badge-accent">Streak Master</span>
+            <span class="badge">Skill Explorer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 14 MATERIALS -->
+<div id="f14">
+  <p class="frame-label">14 — Materials (LMS) · /materials</p>
+  <div class="frame app">
+    <aside class="app-side">
+      <div class="logo"><div class="logo-mark">S</div> Skill/Swap</div>
+      <nav>
+        <span class="nav-item">Dashboard</span>
+        <span class="nav-item">Matches</span>
+        <span class="nav-item">Chat</span>
+        <span class="nav-item">Sessions</span>
+        <span class="nav-item on">Materials</span>
+        <span class="nav-item">Progress</span>
+        <span class="nav-item">Wallet</span>
+      </nav>
+    </aside>
+    <div class="app-content">
+      <header class="app-top">
+        <span class="sp-pill">340 SP</span>
+        <div class="bell-btn"><svg width="18" height="18" fill="none" stroke="#ededef" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg></div>
+        <div class="profile-chip"><div class="avatar">AK</div><span>Asma Khan</span></div>
+      </header>
+      <div class="page-title-block"><h2>Materials</h2><p>Upload teaching content and browse partner materials</p></div>
+      <div class="page-content">
+        <div style="display:flex;gap:8px;margin-bottom:16px;"><span class="badge badge-accent">My collections</span><span class="badge">Partner materials</span></div>
+        <div class="grid-2">
+          <div class="card"><h3 style="font-size:15px;font-weight:600;">React Fundamentals</h3><p class="muted" style="font-size:13px;margin-top:6px;">5 lessons · React</p><button class="btn-outline" style="margin-top:10px;font-size:12px;padding:6px 12px;">Open</button></div>
+          <div class="card"><h3 style="font-size:15px;font-weight:600;">JavaScript Basics</h3><p class="muted" style="font-size:13px;margin-top:6px;">3 lessons · JavaScript</p><button class="btn-outline" style="margin-top:10px;font-size:12px;padding:6px 12px;">Open</button></div>
+        </div>
+        <button class="btn-primary" style="margin-top:16px;font-size:13px;">+ New collection</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 15 SETTINGS -->
+<div id="f15">
+  <p class="frame-label">15 — Settings · /settings</p>
+  <div class="frame app">
+    <aside class="app-side">
+      <div class="logo"><div class="logo-mark">S</div> Skill/Swap</div>
+      <nav>
+        <span class="nav-item">Dashboard</span>
+        <span class="nav-item">Matches</span>
+        <span class="nav-item">Chat</span>
+        <span class="nav-item">Sessions</span>
+        <span class="nav-item">Materials</span>
+        <span class="nav-item">Progress</span>
+        <span class="nav-item">Wallet</span>
+      </nav>
+    </aside>
+    <div class="app-content">
+      <header class="app-top">
+        <span class="sp-pill">340 SP</span>
+        <div class="bell-btn"><svg width="18" height="18" fill="none" stroke="#ededef" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg></div>
+        <div class="profile-chip"><div class="avatar">AK</div><span>Asma Khan</span></div>
+      </header>
+      <div class="page-title-block"><h2>Settings</h2><p>Update your profile and preferences</p></div>
+      <div class="page-content">
+        <div class="card" style="max-width:520px;">
+          <h3 style="font-size:16px;font-weight:600;margin-bottom:16px;">Account</h3>
+          <label class="muted" style="font-size:12px;">Display name</label>
+          <input class="input" style="margin-top:6px;margin-bottom:14px;" value="Asma Khan" />
+          <label class="muted" style="font-size:12px;">Email</label>
+          <input class="input" style="margin-top:6px;margin-bottom:14px;" value="asma@example.com" />
+          <label class="muted" style="font-size:12px;">Availability</label>
+          <select class="input" style="margin-top:6px;margin-bottom:16px;"><option>Flexible</option></select>
+          <button class="btn-primary">Save changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 16 ADMIN -->
+<div id="f16">
+  <p class="frame-label">16 — Admin Panel · /admin</p>
+  <div class="frame app">
+    <aside class="app-side">
+      <div class="logo"><div class="logo-mark">S</div> Skill/Swap</div>
+      <nav>
+        <span class="nav-item">Dashboard</span>
+        <span class="nav-item">Matches</span>
+        <span class="nav-item">Chat</span>
+        <span class="nav-item">Sessions</span>
+        <span class="nav-item">Materials</span>
+        <span class="nav-item">Progress</span>
+        <span class="nav-item">Wallet</span>
+        <span class="nav-item on">Admin</span>
+      </nav>
+    </aside>
+    <div class="app-content">
+      <header class="app-top">
+        <span class="sp-pill">340 SP</span>
+        <div class="bell-btn"><svg width="18" height="18" fill="none" stroke="#ededef" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg></div>
+        <div class="profile-chip"><div class="avatar">AK</div><span>Admin</span></div>
+      </header>
+      <div class="page-title-block"><h2>Admin Dashboard</h2><p>Platform moderation and analytics</p></div>
+      <div class="page-content">
+        <div style="display:flex;gap:8px;margin-bottom:16px;">
+          <span class="badge badge-accent">Users</span><span class="badge">Disputes</span><span class="badge">Skills</span><span class="badge">Analytics</span>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="font-size:15px;font-weight:600;margin-bottom:12px;">User Management</h3>
+            <div style="display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--border);font-size:13px;"><span>Asma Khan</span><span class="badge badge-accent">active</span></div>
+            <div style="display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--border);font-size:13px;"><span>Burhan Shariq</span><span class="badge badge-accent">verified</span></div>
+            <div style="display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--border);font-size:13px;"><span>Spam User</span><span class="badge" style="color:#f87171;border-color:#7f1d1d;">suspended</span></div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:15px;font-weight:600;margin-bottom:12px;">Analytics</h3>
+            <p class="muted" style="font-size:13px;margin-bottom:10px;">Top skills in demand</p>
+            <div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>React</span><span class="mono muted">42</span></div><div class="bar"><div class="bar-fill" style="width:85%;"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>Python</span><span class="mono muted">31</span></div><div class="bar"><div class="bar-fill" style="width:62%;"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+</body>
+</html>

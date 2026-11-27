@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 import { useSearchParams } from 'react-router-dom'
 import AppShell from '../components/layout/AppShell'
 import Avatar from '../components/ui/Avatar'
 import UserReportMenu from '../components/ui/UserReportMenu'
 import api from '../lib/api'
 import { localInputToISO } from '../lib/dateTime'
+import { loadMatches, loadRequests, removeRequest } from '../store/discoverSlice'
 
 function IncomingRequests({ requests, onAccept, onDecline }) {
   if (!requests.length) return null
@@ -203,14 +205,14 @@ export default function Discover() {
 
   const acceptRequest = async (r) => {
     await api.acceptMatch(r.user.id)
-    setRequests((prev) => prev.filter((x) => x.match_id !== r.match_id))
+    dispatch(removeRequest(r.match_id))
     setFeedback(`You are now matched with ${r.user.name} — a chat has been opened.`)
     setTimeout(() => setFeedback(''), 5000)
   }
 
   const declineRequest = async (r) => {
     await api.declineMatch(r.user.id)
-    setRequests((prev) => prev.filter((x) => x.match_id !== r.match_id))
+    dispatch(removeRequest(r.match_id))
   }
 
   return (
@@ -230,6 +232,9 @@ export default function Discover() {
         />
         {feedback && <p className="text-sm text-accent">{feedback}</p>}
       </div>
+
+      {error && <p role="alert" className="mb-4 text-sm text-red-300">{error}</p>}
+      {loadingMatches && <p role="status" className="mb-4 text-sm text-mutedForeground">Loading matches…</p>}
 
       {matches.length > 0 && paidMatchCount === 0 && (
         <p className="mb-4 rounded-xl border border-emerald-500/20 bg-emerald-500/5 px-4 py-3 text-sm text-mutedForeground">
@@ -311,7 +316,7 @@ export default function Discover() {
           )
         })}
 
-        {!matches.length && (
+        {!loadingMatches && !matches.length && (
           <div className="card col-span-full py-16 text-center text-mutedForeground">
             {query ? `No matches found for "${query}".` : 'No matches yet. Complete your profile to get better recommendations.'}
           </div>
