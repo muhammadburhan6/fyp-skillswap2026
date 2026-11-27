@@ -52,3 +52,8 @@ backend/data/skill_demand_cache.json
 
 # Local DB dumps (keep SQL text if needed)
 database/*.db
+
+# Cloudflare Wrangler local state
+.wrangler/
+.dev.vars*
+!.dev.vars.example

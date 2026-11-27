@@ -11,7 +11,8 @@
     "db:down": "docker compose down",
     "db:setup": "powershell -ExecutionPolicy Bypass -File scripts/setup-mysql.ps1",
     "build": "npm run build --prefix frontend",
-    "preview": "npm run preview --prefix frontend"
+    "preview": "npm run preview --prefix frontend",
+    "deploy:cloudflare": "npm run build && npx wrangler deploy"
   },
   "devDependencies": {
     "concurrently": "^9.2.1"

@@ -1,3 +1,5 @@
+import { toBackendUrl } from '../../lib/backendUrls'
+
 function initials(name = '') {
   return name.split(' ').map((p) => p[0]).join('').slice(0, 2).toUpperCase()
 }
@@ -8,7 +10,7 @@ function initials(name = '') {
  * so it drops into the same slots the old initial-circles used.
  */
 export default function Avatar({ user, className = '' }) {
-  const url = user?.avatar_url
+  const url = toBackendUrl(user?.avatar_url)
   if (url) {
     return (
       <img

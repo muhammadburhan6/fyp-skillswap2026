@@ -39,7 +39,7 @@ Many students and professionals have valuable skills but cannot afford paid cour
 | **Backend** | Flask, Flask-SocketIO, SQLAlchemy, PyJWT, Flask-Limiter |
 | **Database** | MySQL 8 (Docker) with SQLite fallback |
 | **AI** | OpenAI GPT-4o-mini |
-| **Deploy** | Render (API), Vercel (frontend) |
+| **Deploy** | Cloudflare Workers static assets (frontend), separately hosted Flask API + Socket.IO (current production fallback: Railway) |
 
 ---
 
@@ -138,8 +138,8 @@ npm run dev
 
 | Variable | Description |
 |----------|-------------|
-| `VITE_API_URL` | API base URL (optional; local uses Vite `/api` proxy) |
-| `VITE_SOCKET_URL` | Socket.IO URL (default: `http://localhost:5000`) |
+| VITE_API_URL | Production API base URL, for example https://your-backend.example/api; local development uses the Vite /api proxy |
+| VITE_SOCKET_URL | Socket.IO origin; defaults to localhost in development and the current production backend otherwise |
 | `VITE_FIREBASE_API_KEY` | Firebase web config |
 | `VITE_FIREBASE_AUTH_DOMAIN` | Firebase web config |
 | `VITE_FIREBASE_PROJECT_ID` | Must match backend `FIREBASE_PROJECT_ID` |
@@ -151,16 +151,13 @@ npm run dev
 
 Email/password login still works. Google uses Firebase Auth + a backend JWT exchange.
 
-1. **Firebase Console** → Authentication → Sign-in method → enable **Google**
-2. **Authentication → Settings → Authorized domains** → add `localhost` and `ss-web-1031.vercel.app`
-3. **Project settings → Your apps → Web** → copy config into frontend env vars
-4. **Railway** → Variables → set `FIREBASE_PROJECT_ID` = your Firebase project ID → redeploy
-5. **Vercel** → Settings → Environment Variables → add all `VITE_FIREBASE_*` → Redeploy
+1. Firebase Console → Authentication → Sign-in method → enable Google
+2. Authentication → Settings → Authorized domains → add localhost and the deployed Cloudflare Worker hostname or custom domain
+3. Project settings → Your apps → Web → copy the public Firebase web config into frontend environment variables
+4. On the backend host, set FIREBASE_PROJECT_ID to the Firebase project ID and redeploy the backend
+5. In Cloudflare Workers build variables, set the VITE_FIREBASE_* values and redeploy the frontend
 
-Flow: Auth page → Firebase Google popup → `POST /api/auth/google` with ID token → SkillSwap JWT.
-
----
-
+Flow: Auth page → Firebase Google popup → POST /api/auth/google with ID token → SkillSwap JWT.
 ## Tests
 
 ```bash
@@ -175,13 +172,50 @@ CI runs both on push/PR via GitHub Actions.
 
 ---
 
-## Deployment
+## Cloudflare Workers Deployment
 
-- **Backend:** Railway (`backend/`) — Gunicorn + eventlet; set `FIREBASE_PROJECT_ID` for Google login
-- **Frontend:** Vercel (`frontend/`) — SPA + `/api` rewrite to Railway; set `VITE_FIREBASE_*` for Google login
+The frontend is a React/Vite single-page app deployed as Workers static assets. The Flask API and Socket.IO server remain a separate backend deployment; the existing production fallback points to the Railway backend. This keeps API and WebSocket traffic on the backend service while Cloudflare serves only the built frontend.
 
----
+### Cloudflare Git integration settings
 
+- Root directory: repository root (/)
+- Build command: npm run build
+- Deploy command: npx wrangler deploy
+- Node version: use the Node version configured for the project/build environment
+
+wrangler.jsonc is the source of truth for Worker assets. It points Wrangler at ./frontend/dist and enables SPA fallback for React Router paths. Do not set the assets directory to frontend; that includes source and dependency files and can exceed the Workers Free asset limit.
+
+### Required frontend build variables
+
+Set these in Workers & Pages → your Worker → Settings → Variables and Secrets → Build variables so Vite embeds them during the build:
+
+| Variable | Value |
+|----------|-------|
+| VITE_API_URL | Backend API root, for example https://your-backend.example/api |
+| VITE_SOCKET_URL | Backend origin for Socket.IO, for example https://your-backend.example |
+| VITE_FIREBASE_API_KEY | Firebase web app config |
+| VITE_FIREBASE_AUTH_DOMAIN | Firebase web app config |
+| VITE_FIREBASE_PROJECT_ID | Firebase web app config; must match backend FIREBASE_PROJECT_ID |
+| VITE_FIREBASE_APP_ID | Firebase web app config |
+| VITE_FIREBASE_STORAGE_BUCKET | Optional Firebase web config |
+| VITE_FIREBASE_MESSAGING_SENDER_ID | Optional Firebase web config |
+
+The API URL may point to the separately deployed backend Worker/service. If that backend also supports Socket.IO, set the socket URL to the same origin. Otherwise set VITE_SOCKET_URL to the separate Socket.IO backend origin. The backend must allow the deployed frontend origin in its CORS settings and serve /api/*, /uploads/*, and Socket.IO.
+
+### Commands
+
+From the repository root:
+
+    npm install
+    npm run build
+    npm run deploy:cloudflare
+
+deploy:cloudflare builds frontend/dist before invoking Wrangler. For a Git-connected Cloudflare deployment, the dashboard runs the build command first and then deploys using the checked-in Wrangler config.
+
+For local preview of the production build:
+
+    npm run build
+    npm run preview
 ## FYP Team
 
 | Name | Student ID |

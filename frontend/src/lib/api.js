@@ -1,12 +1,9 @@
 import axios from 'axios'
 import { getToken, handleUnauthorized } from './authToken'
+import { API_BASE_URL } from './backendUrls'
 
-// Always same-origin /api:
-// - Local: Vite proxies → Flask (vite.config.js)
-// - Production: Vercel rewrites → Railway (vercel.json)
-const apiBase = '/api'
-
-const api = axios.create({ baseURL: apiBase })
+// Local: Vite proxies /api to Flask. Production: VITE_API_URL points at the separate backend.
+const api = axios.create({ baseURL: API_BASE_URL })
 
 api.interceptors.request.use((config) => {
   const token = getToken()

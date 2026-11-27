@@ -6,6 +6,7 @@ import api from '../lib/api'
 import { useAuthStore } from '../store/useAuthStore'
 import { useSocket } from '../hooks/useSocket'
 import { parseApiDate } from '../lib/dateTime'
+import { toBackendUrl } from '../lib/backendUrls'
 
 const EMOJIS = [
   '😀', '😁', '😂', '🤣', '😊', '😍', '😘', '😎', '🤔', '😢', '😭', '😡',
@@ -271,6 +272,7 @@ export default function Messenger() {
                   </div>
                 )}
                 {messages.map((m) => {
+                  const attachmentUrl = toBackendUrl(m.attachment_url)
                   const mine = m.sender_id === user.id
                   const hasImage = m.type === 'image' && m.attachment_url
                   const hasVideo = m.type === 'video' && m.attachment_url
@@ -285,9 +287,9 @@ export default function Messenger() {
                         } ${hasImage || hasVideo ? 'p-1.5' : 'px-3.5 py-2'}`}
                       >
                         {hasImage && (
-                          <a href={m.attachment_url} target="_blank" rel="noreferrer" className="block">
+                          <a href={attachmentUrl} target="_blank" rel="noreferrer" className="block">
                             <img
-                              src={m.attachment_url}
+                              src={attachmentUrl}
                               alt={m.attachment_name || 'Image'}
                               className="max-h-64 max-w-full rounded-xl object-cover"
                             />
@@ -295,7 +297,7 @@ export default function Messenger() {
                         )}
                         {hasVideo && (
                           <video
-                            src={m.attachment_url}
+                            src={attachmentUrl}
                             controls
                             className="max-h-64 max-w-full rounded-xl bg-black/40"
                             preload="metadata"
@@ -305,7 +307,7 @@ export default function Messenger() {
                         )}
                         {hasFile && (
                           <a
-                            href={m.attachment_url}
+                            href={attachmentUrl}
                             target="_blank"
                             rel="noreferrer"
                             download={m.attachment_name}

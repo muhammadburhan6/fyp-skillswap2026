@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { toBackendUrl } from '../../lib/backendUrls'
 
 function typeLabel(type) {
   if (type === 'file') return 'Attachment'
@@ -15,6 +16,7 @@ function formatBytes(n) {
 
 export default function MaterialItemRow({ item, isOwner, onEdit, onDelete, onToggleVisibility }) {
   const [expanded, setExpanded] = useState(false)
+  const fileUrl = toBackendUrl(item.file_url)
 
   return (
     <div className="rounded-xl border border-white/[0.06] bg-white/[0.03] px-4 py-3">
@@ -75,7 +77,7 @@ export default function MaterialItemRow({ item, isOwner, onEdit, onDelete, onTog
         <div className="flex flex-wrap items-center gap-2">
           {item.item_type === 'file' && item.file_url && (
             <a
-              href={item.file_url}
+              href={fileUrl}
               target="_blank"
               rel="noreferrer"
               download={item.file_name || undefined}
